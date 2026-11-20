@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Logo de CalleSegura">
+  <rect width="128" height="128" rx="24" fill="#12305C"/>
+  <path d="M28 86L64 24l36 62H28z" fill="#F59E0B" opacity="0.95"/>
+  <path d="M42 86h44v18H42z" fill="#EAF2FF"/>
+  <path d="M61 46h6v20h-6zm-9 10h24v6H52z" fill="#12305C"/>
+  <path d="M34 100h60v8H34z" fill="#DCE6F5"/>
+</svg>

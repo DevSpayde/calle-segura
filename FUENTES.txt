@@ -1,0 +1,18 @@
+CalleSegura - Créditos y fuentes
+
+Este prototipo académico fue desarrollado para demostrar una interfaz de consulta y reporte de peligros en la ruta hacia el campus.
+
+Elementos del proyecto:
+- Diseño y estructura HTML: archivo index.html
+- Estilos globlales: css/estilos.css
+- Interacción simple de formulario: js/main.js
+- Iconos y reuso visual: archivos SVG dentro de la carpeta iconos/
+- Ilustraciones: archivos SVG dentro de la carpeta imagenes/
+
+Fuentes y referencias conceptuales:
+- Principios básicos de diseño accesible y responsive.
+- UX para reportes de incidencias urbanas y seguridad vial.
+- Prototipos de navegación y formulario para experiencia de usuario.
+
+Nota:
+La información mostrada es ficticia y de uso didáctico.

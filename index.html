@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CalleSegura: prototipo responsive para consultar y reportar peligros en vías cercanas al campus.">
+  <title>Inicio | CalleSegura</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/main.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="iconos/favicon.svg">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="contenedor barra">
+    <a class="marca" href="index.html" aria-label="CalleSegura, volver al inicio">
+      <img src="iconos/favicon.svg" alt="" width="38" height="38">CalleSegura
+    </a>
+    <nav aria-label="Navegación principal">
+      <ul class="menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#proyecto">Proyecto</a></li>
+        <li>
+          <details class="desplegable">
+            <summary>Resolver</summary>
+            <ul class="submenu">
+              <li><a href="#como-funciona">Cómo funciona</a></li>
+              <li><a href="#orientador">Consultar peligro</a></li>
+              <li><a href="#reporte">Reportar peligro</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="recursos.html">Video y guía</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section id="inicio" class="hero contenedor dos-columnas" aria-labelledby="titulo-principal">
+    <div>
+      <p class="etiqueta">Plataforma web responsive · CalleSegura</p>
+      <h1 id="titulo-principal">Conoce los peligros del camino antes de llegar a ellos.</h1>
+      <p class="intro">Consulta incidencias cercanas al campus y prueba cómo se reportaría un peligro con información clara sobre ubicación, tipo y severidad.</p>
+      <div class="acciones">
+        <a class="boton boton-secundario" href="#orientador">Ver peligros</a>
+        <a class="boton boton-acento" href="#reporte">Reportar un peligro</a>
+      </div>
+      <p class="nota">Prototipo académico. No registra ubicaciones ni envía reportes reales.</p>
+    </div>
+    <figure class="panel-visual">
+      <img src="imagenes/mapa-callesegura.svg" alt="Mapa ilustrado con el campus y varios peligros reportados en calles cercanas" width="1200" height="800">
+      <figcaption>Información comunitaria para anticipar riesgos del recorrido.</figcaption>
+    </figure>
+  </section>
+
+  <section id="proyecto" class="seccion fondo">
+    <div class="contenedor dos-columnas">
+      <div>
+        <p class="etiqueta">El problema</p>
+        <h2>Los avisos están dispersos y muchas personas conocen el riesgo demasiado tarde.</h2>
+        <p>El proyecto CalleSegura plantea centralizar información vigente y ubicada sobre peligros de las vías cercanas al campus. La comunidad puede consultar incidencias y reportarlas; el personal operativo puede recibirlas y darles seguimiento.</p>
+        <p class="nota-ods"><strong>Alineación para esta actividad:</strong> ODS 11, Ciudades y comunidades sostenibles, por su relación con desplazamientos y espacios urbanos más seguros.</p>
+      </div>
+      <div class="resumen-datos" aria-label="Resumen del problema">
+        <article><span class="dato-icono" aria-hidden="true">!</span><div><strong>Información dispersa</strong><p>Los avisos pueden quedar repartidos entre conversaciones, radio, mensajería y registros separados.</p></div></article>
+        <article><span class="dato-icono" aria-hidden="true">⌖</span><div><strong>Ubicación necesaria</strong><p>Un peligro necesita una referencia clara para que pueda verificarse y atenderse.</p></div></article>
+        <article><span class="dato-icono" aria-hidden="true">✓</span><div><strong>Seguimiento visible</strong><p>El estado del reporte ayuda a saber si el caso sigue activo, está en atención o fue resuelto.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona" class="seccion contenedor">
+    <p class="etiqueta">Recorrido principal</p>
+    <h2>Consulta, reporta y revisa el siguiente paso.</h2>
+    <div class="tarjetas">
+      <article class="tarjeta"><span class="numero">01</span><h3>Consulta</h3><p>Elige un tipo de peligro y observa una referencia simulada de lo que encontrarías en el mapa.</p><a href="#orientador">Probar consulta</a></article>
+      <article class="tarjeta"><span class="numero">02</span><h3>Reporta</h3><p>Completa los datos básicos de una incidencia. El formulario valida los campos sin usar JavaScript.</p><a href="#reporte">Probar reporte</a></article>
+      <article class="tarjeta"><span class="numero">03</span><h3>Comprueba</h3><p>La página final muestra un estado fijo de demostración y explica los límites del prototipo.</p><a href="recursos.html">Ver guía</a></article>
+    </div>
+  </section>
+
+  <section id="orientador" class="seccion fondo">
+    <div class="contenedor">
+      <p class="etiqueta">HU-18 · Elegir el tipo de peligro</p>
+      <h2>¿Qué peligro quieres consultar?</h2>
+      <p>Selecciona una opción. El contenido cambia únicamente con HTML y CSS mediante <code>:checked</code>.</p>
+      <fieldset class="orientador">
+        <legend>Tipo de peligro</legend>
+        <input type="radio" name="peligro" id="vereda" checked>
+        <label for="vereda">Vereda dañada</label>
+        <input type="radio" name="peligro" id="luz">
+        <label for="luz">Poca iluminación</label>
+        <input type="radio" name="peligro" id="cruce">
+        <label for="cruce">Cruce sin semáforo</label>
+
+        <div class="resultados" aria-live="polite">
+          <article class="respuesta vereda">
+            <div class="estado estado-alto">Severidad alta</div>
+            <h3>Vereda dañada cerca del acceso principal</h3>
+            <p>Ejemplo: superficie irregular que obliga a bajar a la pista. En un reporte real se pediría ubicación y una referencia breve.</p>
+          </article>
+          <article class="respuesta luz">
+            <div class="estado estado-media">En atención</div>
+            <h3>Tramo con poca iluminación</h3>
+            <p>Ejemplo: zona oscura después de las 6 p. m. La información ayuda a identificar el tramo antes del recorrido.</p>
+          </article>
+          <article class="respuesta cruce">
+            <div class="estado estado-baja">Precaución</div>
+            <h3>Cruce sin semáforo</h3>
+            <p>Ejemplo: intersección con alto flujo vehicular. El reporte indicaría el punto y una severidad para facilitar su priorización.</p>
+          </article>
+          <a class="boton boton-acento" href="#reporte">Reportar un peligro similar</a>
+        </div>
+      </fieldset>
+      <p class="nota">Los casos y ubicaciones mostrados son demostrativos. No corresponden a incidencias activas verificadas.</p>
+    </div>
+  </section>
+
+  <section id="evidencia" class="seccion contenedor dos-columnas">
+    <figure class="panel-visual noche">
+      <img src="imagenes/calle-noche.svg" alt="Ilustración de una calle de noche con iluminación insuficiente" width="1200" height="800" loading="lazy">
+      <figcaption>Ejemplo visual de una incidencia de poca iluminación.</figcaption>
+    </figure>
+    <div>
+      <p class="etiqueta">Decisiones de diseño</p>
+      <h2>La interfaz comunica estado con texto, forma y color.</h2>
+      <p>La paleta mantiene el azul para estructura y confianza, el naranja para la acción principal de reporte y colores semánticos para severidad y estado.</p>
+      <ul class="lista-check">
+        <li>Texto legible de 16 px para el cuerpo.</li>
+        <li>Controles grandes y visibles en celular.</li>
+        <li>Foco de teclado conservado para accesibilidad.</li>
+        <li>La misma página se adapta con media queries.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="reporte" class="seccion fondo">
+    <div class="contenedor dos-columnas inicio-arriba">
+      <div>
+        <p class="etiqueta">Simulación · HU-17 a HU-21</p>
+        <h2>Reportar un peligro</h2>
+        <p>Este formulario representa los datos esenciales del flujo de reporte: ubicación, tipo, severidad y una descripción breve.</p>
+        <div class="aviso"><strong>Antes de reportar:</strong> detente en un lugar seguro. No completes un formulario mientras cruzas o te desplazas.</div>
+        <p class="nota">No ingreses datos personales reales. El formulario no guarda información, no usa geolocalización y no sube archivos.</p>
+      </div>
+      <form action="confirmacion.html" method="get" class="formulario">
+        <div class="paso-form"><span>1</span><strong>Ubicación</strong></div>
+        <label for="ubicacion">Referencia del lugar</label>
+        <input id="ubicacion" type="text" required maxlength="90" placeholder="Ejemplo: cruce frente al campus" autocomplete="off">
+
+        <div class="paso-form"><span>2</span><strong>Tipo</strong></div>
+        <label for="tipo">Tipo de peligro</label>
+        <select id="tipo" required>
+          <option value="">Selecciona una opción</option>
+          <option>Cierre u obra</option>
+          <option>Accidente</option>
+          <option>Vereda dañada o buzón abierto</option>
+          <option>Poca iluminación</option>
+          <option>Cruce sin semáforo</option>
+          <option>Ciclovía obstruida</option>
+          <option>Otro</option>
+        </select>
+
+        <div class="paso-form"><span>3</span><strong>Severidad</strong></div>
+        <label for="severidad">¿Qué tan peligroso es?</label>
+        <select id="severidad" required>
+          <option value="">Selecciona la severidad</option>
+          <option>Baja</option>
+          <option>Media</option>
+          <option>Alta</option>
+        </select>
+
+        <div class="paso-form"><span>4</span><strong>Seguimiento de prueba</strong></div>
+        <label for="correo">Correo de prueba</label>
+        <input id="correo" type="email" required placeholder="usuario@example.com" autocomplete="off">
+
+        <div class="paso-form"><span>5</span><strong>Descripción</strong></div>
+        <label for="detalle">Descripción breve</label>
+        <textarea id="detalle" required minlength="10" maxlength="200" rows="4" placeholder="Describe qué ocurre y una referencia del lugar"></textarea>
+
+        <!-- Mensaje de éxito oculto por defecto -->
+        <div id="mensaje-exito" class="aviso aviso-azul" style="display: none; margin-bottom: 1rem;" aria-live="polite">
+          <strong>¡Simulación exitosa!</strong> El reporte de prueba se ha procesado correctamente de forma local.
+        </div>
+
+        <div class="aceptacion"><input id="acepto" type="checkbox" required> <label for="acepto">Entiendo que esta actividad es una simulación académica.</label></div>
+        <button type="submit" class="boton boton-acento">Enviar reporte de prueba</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie-grid">
+    <div><p class="marca-pie"><img src="iconos/favicon.svg" alt="" width="34" height="34"><strong>CalleSegura</strong></p><p>Proyecto académico de HCI for UX Design.</p></div>
+    <nav class="redes" aria-label="Redes sociales de referencia">
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><img src="iconos/facebook.svg" alt="" width="22" height="22">Facebook</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><img src="iconos/instagram.svg" alt="" width="22" height="22">Instagram</a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><img src="iconos/youtube.svg" alt="" width="22" height="22">YouTube</a>
+    </nav>
+  </div>
+  <div class="contenedor legal">© 2026 CalleSegura · Prototipo educativo · <a href="FUENTES.txt">Créditos y fuentes</a></div>
+</footer>
+</body>
+</html>
